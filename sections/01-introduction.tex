@@ -1,0 +1,60 @@
+% Part 1: Introduction & background
+\section{Introduction and background}
+
+\begin{frame}[c]{Introduction}
+  \centering
+  \begin{minipage}{12.8cm}
+    \small
+    \textbf{General idea:} one sentence that states the problem.
+
+    \vspace{3mm}
+    \setlength{\leftmargini}{1.2em}
+    \begin{itemize}
+        \setlength{\itemsep}{1mm}
+      \item First point.
+      \item Second point, with a \textbf{key term}.
+      \item Third point.
+    \end{itemize}
+  \end{minipage}
+\end{frame}
+
+\begin{frame}[c]{Image}
+  \centering
+  \includegraphics[height=.62\textheight]{example.png}
+  \par\vspace{2mm}
+  {\scriptsize\color{muted} Caption: what the image shows.\par}
+\end{frame}
+
+\begin{frame}[c]{Background}
+  \centering
+  \begin{tikzpicture}[
+      x=1cm,y=1cm,
+      stage/.style={anchor=west,text=accent,font=\bfseries\small,inner sep=0pt},
+      flow/.style={-{Stealth[length=2.2mm]},draw=accent,thick}
+    ]
+    \filldraw[fill=panel,draw=panelborder,rounded corners=3pt] (0,0)    rectangle (4.3,-2.6);
+    \filldraw[fill=panel,draw=panelborder,rounded corners=3pt] (4.92,0) rectangle (9.22,-2.6);
+    \filldraw[fill=panel,draw=panelborder,rounded corners=3pt] (9.84,0) rectangle (14.14,-2.6);
+
+    \node[stage] at (.22,-.34)   {Step one};
+    \node[stage] at (5.14,-.34)  {Step two};
+    \node[stage] at (10.06,-.34) {Step three};
+    \node[font=\small,text=muted] at (2.15,-1.5)  {short description};
+    \node[font=\small,text=muted] at (7.07,-1.5)  {short description};
+    \node[font=\small,text=muted] at (11.99,-1.5) {short description};
+
+    \draw[flow] (4.37,-1.3) -- (4.85,-1.3);
+    \draw[flow] (9.29,-1.3) -- (9.77,-1.3);
+  \end{tikzpicture}
+
+  \par\vspace{4mm}
+  \begin{minipage}{14.14cm}
+    \small
+    \setlength{\leftmargini}{1.2em}
+    \begin{itemize}
+        \setlength{\itemsep}{1mm}
+      \item Explanation of the diagram.
+      \item Inline math: $p(y \mid x) = \exp(s_y/\tau) / \sum_k \exp(s_k/\tau)$.
+    \end{itemize}
+  \end{minipage}
+\end{frame}

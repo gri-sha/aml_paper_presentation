@@ -1,0 +1,69 @@
+% !TeX program = xelatex
+\documentclass[10pt,aspectratio=169]{beamer}
+\usepackage{fontspec}
+\setsansfont{FiraSans}[
+  Path           = fonts/,
+  Extension      = .otf,
+  UprightFont    = *-Regular,
+  BoldFont       = *-Bold,
+  ItalicFont     = *-Italic,
+  BoldItalicFont = *-BoldItalic
+]
+\setmonofont{FiraCode}[
+  Path        = fonts/,
+  Extension   = .ttf,
+  UprightFont = *-Regular,
+  BoldFont    = *-Bold
+]
+\usepackage{booktabs}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\graphicspath{{img/}}
+
+\definecolor{ink}{HTML}{14243A}
+\definecolor{accent}{HTML}{8A2C87}
+\definecolor{muted}{HTML}{47566A}
+\colorlet{panel}{accent!8}
+\colorlet{panelborder}{accent!23}
+
+\setbeamercolor{normal text}{fg=ink,bg=white}
+\setbeamercolor{frametitle}{fg=ink}
+\setbeamercolor{itemize item}{fg=accent}
+\setbeamercolor{itemize subitem}{fg=accent}
+\setbeamercolor{enumerate item}{fg=accent}
+\setbeamercolor{alerted text}{fg=accent}
+\setbeamerfont{frametitle}{size=\LARGE,series=\bfseries}
+\setbeamersize{text margin left=9mm,text margin right=9mm}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}{%
+  \hbox to \paperwidth{\color{muted}\scriptsize
+    \rlap{\hskip9mm \insertshortauthor}\hfil
+    \ifnum\insertframenumber=1\relax \insertdate\fi
+  \hfil\llap{\insertframenumber\,/\,\inserttotalframenumber\hskip9mm}}%
+  \vskip2.5mm%
+}
+
+% heading inside a slide, as in "Baselines" / "Compiler configurations"
+\newcommand{\heading}[1]{\textcolor{accent}{\textbf{#1}}\par}
+
+\title{Presentation title}
+\author[Author Names]{Author Names}
+\date{Month DD, YYYY}
+
+\begin{document}
+
+\begin{frame}[c]
+  \centering
+  \begin{minipage}{12.8cm}
+    {\LARGE\bfseries \inserttitle\par}
+    \vspace{3mm}
+    {\small\color{muted} Course name \textperiodcentered\ \insertauthor\par}
+  \end{minipage}
+\end{frame}
+
+\input{sections/01-introduction}
+\input{sections/02-method-part-1}
+\input{sections/03-method-part-2}
+\input{sections/04-experiments}
+
+\end{document}
