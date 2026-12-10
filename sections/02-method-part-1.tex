@@ -1,44 +1,73 @@
 % Part 2: Method, first half
 \section{Method, part 1}
 
+% SLIDE 1: Architecture Overview (usa la seconda immagine - Fig. 2)
 \begin{frame}[c]{Method overview}
   \centering
   \begin{minipage}{12.8cm}
     \small
-    \begin{minipage}[c]{.55\linewidth}
-      \includegraphics[width=\linewidth]{example.png}
+    \begin{minipage}[c]{.60\linewidth}
+      \includegraphics[width=\linewidth]{architecture.png}
     \end{minipage}\hfill
-    \begin{minipage}[c]{.4\linewidth}
+    \begin{minipage}[c]{.36\linewidth}
       \heading{Main idea}
-      \vspace{1mm}
+      \vspace{1.5mm}
       \setlength{\leftmargini}{1.2em}
       \begin{itemize}
-          \setlength{\itemsep}{1mm}
-        \item Describe the figure.
-        \item Point out the important part.
+        \setlength{\itemsep}{1.5mm}
+        \item \textbf{Frozen CLIP:} keeps general visual-language knowledge.
+        \item \textbf{Object-agnostic prompts:} learn generic normality ($g_n$) and abnormality ($g_a$).
+        \item \textbf{Glocal optimization:} joint image-level (global) and patch-level (local) matching.
+        \item \textbf{Space refinement:} textual prompt tuning \& DPAM.
       \end{itemize}
     \end{minipage}
   \end{minipage}
 \end{frame}
 
-\begin{frame}[c]{Component}
+% SLIDE 2: Why Standard Prompts Fail (usa la prima immagine - Fig. 1a-b)
+\begin{frame}[c]{The zero-shot challenge}
   \centering
   \begin{minipage}{12.8cm}
     \small
-    \heading{Before}
+    \begin{minipage}[c]{.43\linewidth}
+      \includegraphics[width=\linewidth]{data.png}
+    \end{minipage}\hfill
+    \begin{minipage}[c]{.52\linewidth}
+      \heading{Why standard prompts fail}
+      \vspace{1.5mm}
+      \setlength{\leftmargini}{1.2em}
+      \begin{itemize}
+        \setlength{\itemsep}{1.5mm}
+        \item \textbf{Object-semantic bias:} \texttt{A photo of a [cls]} focuses on object identity, not defects.
+        \item \textbf{Unknown anomalies:} listing every defect type (e.g., \textit{scratches}, \textit{holes}) is unfeasible.
+        \item \textbf{Domain shift:} objects change completely from training to test, even with similar defect patterns.
+      \end{itemize}
+    \end{minipage}
+  \end{minipage}
+\end{frame}
+
+% SLIDE 3: Object-Agnostic Text Prompt Design (layout Before / After)
+\begin{frame}[c]{Object-agnostic text prompts}
+  \centering
+  \begin{minipage}{12.8cm}
+    \small
+    \heading{Before: Object-aware prompts}
     \vspace{1mm}
-    \texttt{template [placeholder]}
+    $g_n = [V_1] \dots [V_E]$ \texttt{[cls]} \\
+    $g_a = [W_1] \dots [W_E]$ \texttt{[damaged] [cls]}
 
     \vspace{3.5mm}
-    \heading{After}
+    \heading{After: Object-agnostic prompts}
     \vspace{1mm}
-    \texttt{[V1] ... [Vn] placeholder}
+    $g_n = [V_1] \dots [V_E]$ \texttt{[object]} \\
+    $g_a = [W_1] \dots [W_E]$ \texttt{[damaged] [object]}
 
     \vspace{3.5mm}
     \setlength{\leftmargini}{1.2em}
     \begin{itemize}
-        \setlength{\itemsep}{0.5mm}
-      \item Why the change matters.
+      \setlength{\itemsep}{1mm}
+      \item Replaces \texttt{[cls]} with the generic word \texttt{object} to block class semantics.
+      \item Learns shared anomaly patterns across unseen objects and domains.
     \end{itemize}
   \end{minipage}
 \end{frame}
